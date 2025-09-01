@@ -1,89 +1,74 @@
 import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { ScrollView, View } from "react-native";
+import Revenues from "./Revenues";
+import Expenses from "./Expenses";
+import Proportions from "./Proportions";
 
 export default function Index() {
   const [revenueA, onChangeRevenueA] = useState("");
   const [revenueB, onChangeRevenueB] = useState("");
-  const [expenses, onChangeExpenses] = useState("");
+
+  const [rent, onChangeRent] = useState("1235");
+  const [internet, onChangeInternet] = useState("23.99");
+  const [gaz, onChangeGaz] = useState("70.07");
+  const [electricity, onChangeElectricity] = useState("19.20");
+  const [insurance, onChangeInsurance] = useState("18.59");
+
+  const totalExpenses =
+    Number(rent) +
+    Number(internet) +
+    Number(gaz) +
+    Number(electricity) +
+    Number(insurance);
 
   const totalRevenue = Number(revenueA) + Number(revenueB);
   const percentRevenueA = Number(revenueA) / totalRevenue;
   const percentRevenueB = Number(revenueB) / totalRevenue;
 
-  const percentExpenseA = percentRevenueA * Number(expenses);
-  const percentExpenseB = percentRevenueB * Number(expenses);
+  const percentExpenseA = percentRevenueA * Number(totalExpenses);
+  const percentExpenseB = percentRevenueB * Number(totalExpenses);
 
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        gap: 40,
-      }}
-    >
-      <View style={{ display: "flex", alignItems: "center", gap: 5 }}>
-        <Text style={{ fontWeight: "bold" }}>Revenus</Text>
-        <View
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            gap: 20,
-          }}
-        >
-          <View style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <Text>Personne A</Text>
-            <TextInput
-              inputMode="numeric"
-              onChangeText={onChangeRevenueA}
-              value={revenueA}
-              style={{ borderColor: "black", borderWidth: 2, width: 100 }}
-            />
-            {revenueA && (
-              <Text>{`(${Number(percentRevenueA * 100).toFixed(2)}%)`}</Text>
-            )}
-          </View>
-
-          <View style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <Text>Personne B</Text>
-            <TextInput
-              inputMode="numeric"
-              onChangeText={onChangeRevenueB}
-              value={revenueB}
-              style={{ borderColor: "black", borderWidth: 2, width: 100 }}
-            />
-            {revenueB && (
-              <Text>{`(${Number(percentRevenueB * 100).toFixed(2)}%)`}</Text>
-            )}
-          </View>
-        </View>
-        <Text style={{ fontStyle: "italic" }}>{`Total: ${totalRevenue}€`}</Text>
-      </View>
-
-      <View style={{ display: "flex", alignItems: "center", gap: 5 }}>
-        <Text style={{ fontWeight: "bold" }}>Dépenses</Text>
-        <TextInput
-          inputMode="numeric"
-          onChangeText={onChangeExpenses}
-          value={expenses}
-          style={{ borderColor: "black", borderWidth: 2, width: 100 }}
+    <ScrollView>
+      <View
+        style={{
+          flex: 1,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: 40,
+          padding: 10,
+        }}
+      >
+        <Revenues
+          revenueA={revenueA}
+          revenueB={revenueB}
+          onChangeRevenueA={onChangeRevenueA}
+          onChangeRevenueB={onChangeRevenueB}
+          percentRevenueA={percentRevenueA}
+          percentRevenueB={percentRevenueB}
+          totalRevenue={totalRevenue}
         />
-        <View
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "space-between",
-            gap: 80,
-          }}
-        >
-          {expenses && revenueA && (
-            <Text>{`(${percentExpenseA.toFixed(2)}€)`}</Text>
-          )}
-          {expenses && revenueB && (
-            <Text>{`(${percentExpenseB.toFixed(2)}€)`}</Text>
-          )}
-        </View>
+
+        <Expenses
+          rent={rent}
+          internet={internet}
+          gaz={gaz}
+          electricity={electricity}
+          insurance={insurance}
+          onChangeRent={onChangeRent}
+          onChangeInternet={onChangeInternet}
+          onChangeGaz={onChangeGaz}
+          onChangeElectricity={onChangeElectricity}
+          onChangeInsurance={onChangeInsurance}
+          totalExpenses={totalExpenses}
+        />
+
+        <Proportions
+          percentExpenseA={percentExpenseA}
+          percentExpenseB={percentExpenseB}
+        />
       </View>
-    </View>
+    </ScrollView>
   );
 }
