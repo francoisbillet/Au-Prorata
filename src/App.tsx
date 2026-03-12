@@ -7,11 +7,11 @@ const App: React.FC = () => {
   const [revenueA, setRevenueA] = useState("");
   const [revenueB, setRevenueB] = useState("");
 
-  const [rent, setRent] = useState("1235");
+  const [rent, setRent] = useState("1247");
   const [internet, setInternet] = useState("23.99");
-  const [gaz, setGaz] = useState("70.07");
-  const [electricity, setElectricity] = useState("19.20");
-  const [insurance, setInsurance] = useState("18.59");
+  const [gaz, setGaz] = useState("72");
+  const [electricity, setElectricity] = useState("25");
+  const [insurance, setInsurance] = useState("21.51");
 
   const totalExpenses = useMemo(
     () =>
