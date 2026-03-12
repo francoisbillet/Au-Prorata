@@ -30,7 +30,7 @@ export const Expenses: React.FC<ExpensesProps> = ({
   const inputClassName =
     "w-full sm:w-40 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-right text-slate-900 shadow-[0_1px_0_rgba(15,23,42,0.04)] focus:outline-none focus:ring-2 focus:ring-emerald-500/80 focus:border-emerald-500";
   const rowClassName =
-    "flex flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-800";
+    "flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-1.5 sm:gap-4 text-xs sm:text-sm text-slate-800";
 
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-slate-50/80 px-4 py-4 sm:px-5 sm:py-5">
@@ -45,7 +45,7 @@ export const Expenses: React.FC<ExpensesProps> = ({
 
       <div className="flex flex-col gap-2.5 max-w-md self-end w-full">
         <div className={rowClassName}>
-          <span className="truncate">Loyer</span>
+          <span>Loyer</span>
           <input
             type="number"
             inputMode="decimal"
@@ -56,7 +56,7 @@ export const Expenses: React.FC<ExpensesProps> = ({
         </div>
 
         <div className={rowClassName}>
-          <span className="truncate">Internet</span>
+          <span>Internet</span>
           <input
             type="number"
             inputMode="decimal"
@@ -67,7 +67,7 @@ export const Expenses: React.FC<ExpensesProps> = ({
         </div>
 
         <div className={rowClassName}>
-          <span className="truncate">Gaz</span>
+          <span>Gaz</span>
           <input
             type="number"
             inputMode="decimal"
@@ -78,7 +78,7 @@ export const Expenses: React.FC<ExpensesProps> = ({
         </div>
 
         <div className={rowClassName}>
-          <span className="truncate">Électricité</span>
+          <span>Électricité</span>
           <input
             type="number"
             inputMode="decimal"
@@ -89,7 +89,7 @@ export const Expenses: React.FC<ExpensesProps> = ({
         </div>
 
         <div className={rowClassName}>
-          <span className="truncate">Assurance habitation</span>
+          <span>Assurance habitation</span>
           <input
             type="number"
             inputMode="decimal"
