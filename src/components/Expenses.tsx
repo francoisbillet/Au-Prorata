@@ -28,19 +28,24 @@ export const Expenses: React.FC<ExpensesProps> = ({
   totalExpenses,
 }) => {
   const inputClassName =
-    "w-28 sm:w-32 border-2 border-slate-800 rounded-md px-2 py-1 text-sm text-right";
+    "w-full sm:w-40 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-right text-slate-900 shadow-[0_1px_0_rgba(15,23,42,0.04)] focus:outline-none focus:ring-2 focus:ring-emerald-500/80 focus:border-emerald-500";
   const rowClassName =
-    "flex flex-row items-center justify-between gap-3 text-sm text-slate-800";
+    "flex flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-800";
 
   return (
-    <section className="flex flex-col gap-3 items-stretch">
-      <h2 className="text-lg sm:text-xl font-semibold text-center">
-        Dépenses
-      </h2>
+    <section className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-slate-50/80 px-4 py-4 sm:px-5 sm:py-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="text-base sm:text-lg font-semibold text-slate-900">
+          Vos dépenses communes
+        </h2>
+        <span className="text-[11px] sm:text-xs font-medium text-slate-500">
+          Montants mensuels, à partager
+        </span>
+      </div>
 
-      <div className="flex flex-col gap-2 max-w-md self-end w-full">
+      <div className="flex flex-col gap-2.5 max-w-md self-end w-full">
         <div className={rowClassName}>
-          <span>Loyer (€)</span>
+          <span className="truncate">Loyer</span>
           <input
             type="number"
             inputMode="decimal"
@@ -51,7 +56,7 @@ export const Expenses: React.FC<ExpensesProps> = ({
         </div>
 
         <div className={rowClassName}>
-          <span>Internet (€)</span>
+          <span className="truncate">Internet</span>
           <input
             type="number"
             inputMode="decimal"
@@ -62,7 +67,7 @@ export const Expenses: React.FC<ExpensesProps> = ({
         </div>
 
         <div className={rowClassName}>
-          <span>Gaz (€)</span>
+          <span className="truncate">Gaz</span>
           <input
             type="number"
             inputMode="decimal"
@@ -73,7 +78,7 @@ export const Expenses: React.FC<ExpensesProps> = ({
         </div>
 
         <div className={rowClassName}>
-          <span>Électricité (€)</span>
+          <span className="truncate">Électricité</span>
           <input
             type="number"
             inputMode="decimal"
@@ -84,7 +89,7 @@ export const Expenses: React.FC<ExpensesProps> = ({
         </div>
 
         <div className={rowClassName}>
-          <span>Assurance (€)</span>
+          <span className="truncate">Assurance habitation</span>
           <input
             type="number"
             inputMode="decimal"
@@ -95,8 +100,9 @@ export const Expenses: React.FC<ExpensesProps> = ({
         </div>
       </div>
 
-      <p className="text-sm italic text-slate-700 text-center mt-2">
-        Total: <span className="font-semibold">{totalExpenses}€</span>
+      <p className="mt-1 text-xs sm:text-sm text-slate-700 text-right">
+        Total des charges&nbsp;:{" "}
+        <span className="font-semibold text-slate-900">{totalExpenses}€</span>
       </p>
     </section>
   );
